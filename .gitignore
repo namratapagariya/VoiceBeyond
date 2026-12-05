@@ -1,0 +1,6 @@
+# Secrets and generated folders must never reach GitHub.
+.env
+venv/
+__pycache__/
+node_modules/
+dist/
