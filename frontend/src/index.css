@@ -1,0 +1,272 @@
+/* Why: one place for the look of the whole app.
+   Colours are taken from the Intelly design: cream page, black buttons,
+   and pastel yellow / pink / green / blue accents. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --cream: #faf4e3;
+  --card: #fffdf7;
+  --ink: #141414;
+  --muted: #5f5a4c;
+  --line: #e6dec6;
+  --yellow: #f4d865;
+  --pink: #f5b8d8;
+  --green: #9fb068;
+  --blue: #b5c6ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--cream);
+  color: var(--ink);
+  /* Poppins supports English AND Hindi/Marathi (Devanagari) */
+  font-family: "Poppins", "Nirmala UI", system-ui, sans-serif;
+}
+
+#root { width: 100%; display: flex; justify-content: center; }
+
+/* ---------- Card ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 44px 32px 32px;
+  background: var(--card);
+  border-radius: 28px;
+  box-shadow: 0 10px 40px rgba(60, 50, 20, 0.1);
+  overflow: hidden;
+}
+/* four-colour strip on top, like the dashboard cards */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--yellow) 0 25%, var(--pink) 25% 50%, var(--green) 50% 75%, var(--blue) 75% 100%
+  );
+}
+
+h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.25; }
+p  { margin: 0 0 8px; color: var(--muted); line-height: 1.65; font-size: 15px; }
+
+/* ---------- Form ---------- */
+label { display: block; margin: 22px 0 8px; font-size: 14px; font-weight: 600; }
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+}
+input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(245, 184, 216, 0.55);
+}
+#code { text-align: center; font-size: 24px; font-weight: 600; letter-spacing: 0.5em; }
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+button:hover:not(:disabled) { background: #2b2b2b; color: var(--pink); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+button.link {
+  margin-top: 6px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  text-decoration: underline;
+}
+button.link:hover:not(:disabled) { background: transparent; color: var(--muted); }
+
+.error {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7a1d45;
+  background: #fbd5e5;
+  border-radius: 14px;
+}
+/* ---------- Language menu ---------- */
+.lang-menu {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 28px auto;          /* pushed to the right, with space below */
+}
+
+/* The button: same pink pill as before. ".lang-menu" beats the global button style. */
+.lang-menu .lang-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding: 10px 38px 10px 14px;   /* extra space on the right for the arrow */
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--pink);
+  border-radius: 999px;
+}
+.lang-menu .lang-trigger:hover:not(:disabled) {
+  background: var(--pink);        /* no colour change on hover, like before */
+  color: var(--ink);
+}
+.lang-menu .lang-trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(245, 184, 216, 0.6);
+}
+.lang-trigger svg { flex: none; }
+
+/* the little down arrow, same position as before */
+.lang-chevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 6px; height: 6px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.15s;
+}
+.lang-trigger[aria-expanded="true"] .lang-chevron {
+  transform: translateY(-30%) rotate(-135deg);   /* arrow flips up while open */
+}
+
+/* The list that opens: pink, same family as the button. */
+.lang-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: max(100%, 180px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--pink);
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 14px 30px rgba(190, 90, 140, 0.28);
+  outline: none;
+}
+.lang-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  border-radius: 16px;
+  cursor: pointer;
+}
+.lang-list li.is-active { background: rgba(255, 255, 255, 0.55); }   /* hover / keyboard row */
+.lang-check {
+  display: grid;
+  place-items: center;
+  width: 20px; height: 20px;
+  font-size: 12px;
+  background: var(--yellow);                                         /* current language */
+  border-radius: 50%;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* ---------- Path choice cards ---------- */
+.path-grid { display: grid; gap: 14px; margin-top: 24px; }
+
+.path-grid .path-option {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 20px 22px;
+  text-align: left;
+  color: var(--ink);
+  border-radius: 24px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.path-grid .path-option.parent { background: var(--yellow); }
+.path-grid .path-option.self   { background: var(--blue); }
+.path-grid .path-option:hover:not(:disabled) {
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(60, 50, 20, 0.14);
+}
+.path-option strong { display: block; margin-bottom: 6px; font-size: 18px; font-weight: 700; }
+.path-option .desc  { display: block; font-size: 14px; font-weight: 400; line-height: 1.55; }
+.path-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #fff;
+  border-radius: 999px;
+}
+/* ---------- Onboarding ---------- */
+.path-grid .path-option.lvl-beginner    { background: var(--pink); }
+.path-grid .path-option.lvl-some        { background: var(--yellow); }
+.path-grid .path-option.lvl-comfortable { background: #c9d6a0; }
+
+.note { margin-top: 18px; padding: 10px 14px; font-size: 13px; background: #f3efe0; border-radius: 14px; }
+
+/* placement checklist */
+.check-group { margin: 18px 0 0; padding: 0; border: 0; }
+.check-group legend { padding: 0; font-size: 14px; font-weight: 700; }
+.check-row {
+  display: flex; align-items: center; gap: 12px;
+  margin: 8px 0 0; padding: 12px 14px;
+  font-size: 15px; font-weight: 500;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer;
+}
+.check-row input { width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--ink); }
+
+/* age group pills */
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-row .pill {
+  width: auto; margin: 0; padding: 10px 16px;
+  font-size: 14px; font-weight: 600;
+  color: var(--ink); background: #fff; border: 1.5px solid var(--line);
+}
+.pill-row .pill:hover:not(:disabled) { background: #fdeaf3; color: var(--ink); }
+.pill-row .pill[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); }
+
+/* added children */
+.child-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.child-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; font-weight: 600; background: #fff;
+  border: 1.5px solid var(--line); border-radius: 16px;
+}
+.child-list .link { width: auto; margin: 0; padding: 4px 8px; }

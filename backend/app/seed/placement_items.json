@@ -1,0 +1,14 @@
+[
+  { "item_key": "m1_hello",         "module_number": 1, "sort_order": 1 },
+  { "item_key": "m1_thank_you",     "module_number": 1, "sort_order": 2 },
+  { "item_key": "m2_happy",         "module_number": 2, "sort_order": 1 },
+  { "item_key": "m2_sad",           "module_number": 2, "sort_order": 2 },
+  { "item_key": "m3_mother",        "module_number": 3, "sort_order": 1 },
+  { "item_key": "m3_father",        "module_number": 3, "sort_order": 2 },
+  { "item_key": "m4_what",          "module_number": 4, "sort_order": 1 },
+  { "item_key": "m4_where",         "module_number": 4, "sort_order": 2 },
+  { "item_key": "m5_yes_no_face",   "module_number": 5, "sort_order": 1 },
+  { "item_key": "m5_wh_face",       "module_number": 5, "sort_order": 2 },
+  { "item_key": "m6_hungry",        "module_number": 6, "sort_order": 1 },
+  { "item_key": "m6_want_water",    "module_number": 6, "sort_order": 2 }
+]

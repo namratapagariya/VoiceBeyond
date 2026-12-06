@@ -1,0 +1,109 @@
+{
+  "common": {
+    "loading": "Loading..."
+  },
+  "login": {
+    "title": "Welcome to VoiceBeyond",
+    "subtitle": "Learn Indian Sign Language. Enter your email and we'll send you a login code.",
+    "emailLabel": "Your email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code",
+    "sending": "Sending..."
+  },
+  "otp": {
+    "title": "Check your email",
+    "sentTo": "We sent a 6-digit code to {{email}}.",
+    "label": "6-digit code",
+    "verify": "Verify and continue",
+    "verifying": "Verifying...",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code in {{seconds}}s",
+    "changeEmail": "Use a different email"
+  },
+  "nav": {
+    "logout": "Log out"
+  },
+  "home": {
+    "signedInAs": "You're logged in as {{email}}",
+    "placeholder": "Login works! Choosing your language and path comes in the next steps."
+  },
+  "errors": {
+    "OTP_COOLDOWN": "Please wait a minute before asking for a new code.",
+    "OTP_RATE_LIMIT": "You asked for too many codes. Please try again in an hour.",
+    "OTP_NOT_FOUND": "We couldn't find an active code. Please ask for a new one.",
+    "OTP_EXPIRED": "This code has expired. Please ask for a new one.",
+    "OTP_TOO_MANY_ATTEMPTS": "Too many wrong tries. Please ask for a new code.",
+    "OTP_INVALID": "That code is not correct. Please try again.",
+    "EMAIL_SEND_FAILED": "We couldn't send the email. Please try again.",
+    "NOT_AUTHENTICATED": "Please log in to continue.",
+    "TOKEN_INVALID": "Your session has ended. Please log in again.",
+    "VALIDATION": "Please check what you typed and try again.",
+    "NETWORK": "Can't reach the server. Please check your internet.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  },
+  "language": {
+    "label": "Language"
+  },
+  "path": {
+    "title": "How do you want to learn?",
+    "subtitle": "Pick your path. You can change it any time.",
+    "parentTitle": "Parent Learning",
+    "parentDesc": "For parents of a deaf child. Modules go one after another, each with guidance and a home activity.",
+    "selfTitle": "Self Learning",
+    "selfDesc": "Learn at your own pace. Browse signs by topic, in any order.",
+    "current": "Current",
+    "back": "Back"
+  },
+  "learn": {
+    "parentTitle": "Parent Learning",
+    "selfTitle": "Self Learning",
+    "parentIntro": "Your modules will appear here, one after another.",
+    "selfIntro": "Your sign topics will appear here. Browse them freely.",
+    "comingSoon": "Lessons are coming in the next steps.",
+    "switchPath": "Switch path"
+  },
+    "onboarding": {
+    "levelTitle": "How much ISL do you know?",
+    "levelSubtitle": "This helps us decide where you start. There is no wrong answer.",
+    "level": {
+      "beginner": { "title": "Beginner", "desc": "I'm just starting." },
+      "some": { "title": "Some signs", "desc": "I already know a few signs." },
+      "comfortable": { "title": "Comfortable", "desc": "I use signs regularly." }
+    },
+    "currentBadge": "Selected",
+    "placementTitle": "Quick check",
+    "placementSubtitle": "Tick only the signs you already know. Don't guess. It's fine to tick none.",
+    "module": "Module {{n}}",
+    "childTitle": "About your child",
+    "childSubtitle": "We only need the age group. We never ask for a name or a photo.",
+    "startsAt": "You will start at Module {{n}}.",
+    "ageGroupLabel": "Age group",
+    "age": { "0-3": "0 to 3 years", "4-7": "4 to 7 years", "8-12": "8 to 12 years" },
+    "exactAge": "Exact age in years (optional)",
+    "addChild": "Add",
+    "remove": "Remove",
+    "privacy": "We store only your child's age group. No name, no photo. Only you can see it, and you can delete it any time.",
+    "next": "Next",
+    "finish": "Finish and start learning",
+    "saving": "Saving...",
+    "err": {
+      "INVALID_AGE": "That age does not match the age group.",
+      "ONBOARDING_INCOMPLETE": "Please finish all the steps first.",
+      "CHILD_NOT_FOUND": "We couldn't find that entry."
+    },
+    "items": {
+      "m1_hello": "Hello",
+      "m1_thank_you": "Thank you",
+      "m2_happy": "Happy",
+      "m2_sad": "Sad",
+      "m3_mother": "Mother",
+      "m3_father": "Father",
+      "m4_what": "What?",
+      "m4_where": "Where?",
+      "m5_yes_no_face": "Face for a yes/no question",
+      "m5_wh_face": "Face for a question word",
+      "m6_hungry": "I am hungry",
+      "m6_want_water": "I want water"
+    }
+  }
+}
